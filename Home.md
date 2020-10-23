@@ -216,7 +216,7 @@ Patch it
 	STORAGEACCOUNTFILESHARENAME="files"
 
 	#run this for azure cloud shell
-	curl -fsSL -o StatefullSet_AddAzureFileVolume.yaml "https://raw.githubusercontent.com/profiseedev/kubernetes/master/Azure-ARM/StatefullSet_AddAzureFileVolume.yaml";
+	curl -fsSL -o StatefullSet_AddAzureFileVolume.yaml "https://raw.githubusercontent.com/profisee/kubernetes/master/Azure-ARM/StatefullSet_AddAzureFileVolume.yaml";
 	STORAGEACCOUNTNAME="$(echo -n "$STORAGEACCOUNTNAME" | base64)"
 	FILEREPOPASSWORD="$(echo -n "$FILEREPOPASSWORD" | base64 | tr -d '\n')" #The last tr is needed because base64 inserts line breaks after every 76th character
 	sed -i -e 's/$STORAGEACCOUNTNAME/'"$STORAGEACCOUNTNAME"'/g' StatefullSet_AddAzureFileVolume.yaml
@@ -255,7 +255,7 @@ Patch it
 	#if error, look at the request
 	kubectl describe certificaterequest
 	#if there is an about the cluster issuer, make sure there is one, if not, run this
-	curl -fsSL -o clusterissuer.yaml "https://raw.githubusercontent.com/profiseedev/kubernetes/master/Azure-ARM/clusterissuer.yaml";
+	curl -fsSL -o clusterissuer.yaml "https://raw.githubusercontent.com/profisee/kubernetes/master/Azure-ARM/clusterissuer.yaml";
 	kubectl apply -f clusterissuer.yaml
 
 
