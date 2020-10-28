@@ -195,13 +195,20 @@ Patch it
 	kubectl scale sts profisee --replicas=2
 	
 ### Uninstall nginx and reinstall
-				
-	#install nginx
-	helm repo add stable https://kubernetes-charts.storage.googleapis.com/;
-	#get profisee nginx settings
-	curl -fsSL -o nginxSettings.yaml https://raw.githubusercontent.com/profisee/kubernetes/master/Azure-ARM/nginxSettings.yaml;
-	helm uninstall nginx
-	helm install nginx stable/nginx-ingress --values nginxSettings.yaml --set controller.service.loadBalancerIP=$publicInIP;
+			
+        #uninstall nginx
+        helm uninstall nginx
+        #install nginx
+        helm repo add stable https://kubernetes-charts.storage.googleapis.com/;
+        #get profisee nginx settings
+        curl -fsSL -o nginxSettings.yaml https://raw.githubusercontent.com/profisee/kubernetes/master/Azure-ARM/nginxSettings.yaml;
+        #NO Let's Encrypt
+        helm install nginx stable/nginx-ingress --values nginxSettings.yaml --set controller.service.loadBalancerIP=$publicInIP;
+        #With Lets Encrypt
+        $DNSHOSTNAME="myUniqueHostnameInTheRegion"
+        helm install nginx stable/nginx-ingress --values nginxSettings.yaml --set controller.service.loadBalancerIP=$publicInIP --set 
+ controller.service.annotations."service\.beta\.kubernetes\.io/azure-dns-label-name"=$DNSHOSTNAME
+
 
 ## Add cluster ip address to sql
 				
