@@ -28,6 +28,7 @@ Azure
   - [Connect to pod (container)](#connect-to-pod-container)
   - [Replace license with Lens](#replace-license-with-lens)
 
+#### [Profisee Platform documentation](https://support.profisee.com/wikis/2020_r2_support/deploying_profisee_using_the_arm_template)
 
 ## Verify:
 
