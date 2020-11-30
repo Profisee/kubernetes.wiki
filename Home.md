@@ -118,7 +118,7 @@ Azure
 	Click on profisee
 	Click on YAML on left
 	Replace the value for image: to use the new release
-		Not the image names have changed going forward.  They are always profiseeplatform:releasename.version.
+		Note the image names have changed going forward.  They are always profiseeplatform:releasename.version.
 		Examples
                   Old - 'profisee.azurecr.io/profisee2020r1:0'
 		  New - 'profisee.azurecr.io/profiseeplatform:2020r1.0'
@@ -178,7 +178,7 @@ Patch it
 	Click Secrets
 	Click on profisee-files
 	Click on YAML on left
-	Replace the value under profisee.plic: >- with the new license string.  Be sure to keep the 4 spaces at the begining of the line
+	Replace the value under profisee.plic: >- with the new license string.  Be sure to keep the 4 spaces at the beginning of the line
 	Click Review + Save
 	Check confirm
 	Save
@@ -213,13 +213,13 @@ Patch it
 
 ## Add cluster ip address to sql
 				
-	#If you are haing odd sql connection issues fr omteh container(s), try adding the outbound ip ti the sql firewall
+	#If you are having odd sql connection issues from the container(s), try adding the outbound ip to the sql firewall
 	#from in the container run this to get the outbound ip of the cluster
 	Invoke-RestMethod http://ipinfo.io/json | Select -exp ip
 	"goto sql server firewall and add it
 
 ### Add FileShare volume to container
-	#This can happen if using g an old deployment of 2020r1 before the fileshare was added (before 9/14/2020)
+	#This can happen if using an old deployment of 2020r1 before the fileshare was added (before 9/14/2020)
 	#set these variables
 	STORAGEACCOUNTNAME="MyStorageAccountName"
 	FILEREPOPASSWORD="MyStorageAccountAccessKey"
@@ -234,7 +234,7 @@ Patch it
 	sed -i -e 's/$STORAGEACCOUNTFILESHARENAME/'"$STORAGEACCOUNTFILESHARENAME"'/g' StatefullSet_AddAzureFileVolume.yaml
 	kubectl apply -f StatefullSet_AddAzureFileVolume.yaml
 
-### If your SQL password has changed, then you need to update it in kubernetees
+### If your SQL password has changed, then you need to update it in kubernetes
 
 	Secrets are base64 encoded, so you first need to get the base64 version of the password.
 		$OrigString="MyPassword"
@@ -322,7 +322,7 @@ Scroll down to metrics and click install
 
 	In Lens, choose workloads, then Configuration, then secrets
 	Click on profisee-files
-	Paste your new license string supplied byb Profisee Support in textbox under profisee.plic
+	Paste your new license string supplied by Profisee Support in textbox under profisee.plic
 	Click save.
 	Your license has been updated.
-	You have to detroy the pod and have it recreate itself for it to take affect.
+	You have to destroy the pod and have it recreate itself for it to take affect.
