@@ -72,7 +72,7 @@ Azure
 	helm uninstall profiseeplatform2020r1
 	#get settings.yaml from the secret its stored in
 	kubectl get secret profisee-settings -o jsonpath="{.data.Settings\.yaml}" | base64 --decode > Settings.yaml
-	#note the name is now jsut called profiseeplatform without the release name in it like 2020r1
+	#note the name is now just called profiseeplatform without the release name in it like 2020r1
 	helm install profiseeplatform profisee/profisee-platform --values Settings.yaml
 	
 ### Connect to container and look at log
@@ -112,7 +112,7 @@ Azure
 
 ### Upgrade from one version to another via Azure portal
 
-	Goto the kubernetes cluster
+	Go to the kubernetes cluster
 	Click on Workloads (preview) on left under Kubernetes resources
 	Click Stateful sets
 	Click on profisee
@@ -136,7 +136,7 @@ Azure
 	helm uninstall profiseeplatform2020r1
 	#get settings.yaml from the secret its stored in
 	kubectl get secret profisee-settings -o jsonpath="{.data.Settings\.yaml}" | base64 --decode > Settings.yaml
-	#note the name is now jsut called profiseeplatform without the release name in it like 2020r1 and image.tag will vary based on the minor release.  now its preview but it will be 0 which will be GA
+	#note the name is now just called profiseeplatform without the release name in it like 2020r1 and image.tag will vary based on the minor release.  now its preview but it will be 0 which will be GA
 	helm install profiseeplatform profisee/profisee-platform --values Settings.yaml --set image.repository=profiseeplatform --set image.tag=2020r2.0
 	
 ### Upgrade from one version to another
@@ -173,7 +173,7 @@ Patch it
 
 ### Replace license via Azure portal
 
-	Goto the kubernetes cluster
+	Go to the kubernetes cluster
 	Click on Configuration (preview) on left under Kubernetes resources
 	Click Secrets
 	Click on profisee-files
@@ -216,7 +216,7 @@ Patch it
 	#If you are having odd sql connection issues from the container(s), try adding the outbound ip to the sql firewall
 	#from in the container run this to get the outbound ip of the cluster
 	Invoke-RestMethod http://ipinfo.io/json | Select -exp ip
-	"goto sql server firewall and add it
+	Go to sql server firewall and add it
 
 ### Add FileShare volume to container
 	#This can happen if using an old deployment of 2020r1 before the fileshare was added (before 9/14/2020)
@@ -240,12 +240,12 @@ Patch it
 		$OrigString="MyPassword"
 		$B64String =[Convert]::ToBase64String([System.Text.Encoding]::ASCII.GetBytes($OrigString)) 
 		write-host $B64String 
-	Goto the kubernetes cluster
+	Go to the kubernetes cluster
 	Click on Configuration (preview) on left under Kubernetes resources
 	Click Secrets
 	Click on profisee-secrets
 	Click on YAML on left
-	Find ProfiseeSqlPassword and replace it with the base64 version of hte password.
+	Find ProfiseeSqlPassword and replace it with the base64 version of the password.
 	Click Review + Save
 	Check confirm
 	Save
@@ -264,7 +264,7 @@ Patch it
 	kubectl describe certificate
 	#if error, look at the request
 	kubectl describe certificaterequest
-	#if there is an about the cluster issuer, make sure there is one, if not, run this
+	#if there is an about the cluster issuer, make sure there is one, if not, run this:
 	curl -fsSL -o clusterissuer.yaml "https://raw.githubusercontent.com/profisee/kubernetes/master/Azure-ARM/clusterissuer.yaml";
 	kubectl apply -f clusterissuer.yaml
 
@@ -273,7 +273,7 @@ Patch it
 
 [troubleshooting acme](https://cert-manager.io/docs/faq/acme/)
 
-        #if the certificxate got issued properly but its still in a false state, delete the certificate and a new one will be issued
+        #if the certificate got issued properly but its still in a false state, delete the certificate and a new one will be issued
         kubectl delete certificate tls-secret
 	
 ## Troubleshooting with Lens
@@ -288,7 +288,7 @@ Install the latest https://github.com/lensapp/lens/releases/latest
 
 Lens uses promethius https://prometheus.io/ for metrics
 
-To enable it right cick on node name in left bar and click settings
+To enable it right click on node name in left bar and click settings
 
 Scroll down to metrics and click install
 
@@ -296,17 +296,17 @@ Scroll down to metrics and click install
 
 	Go to Azure portal, open cloud shell
 
-	Run this to "configure" kunectl
+	Run this to "configure" kubectl
 	az aks get-credentials --resource-group MyResourceGroup --name MyAKSCluster --overwrite-existing
 	
 	Get contents of kube.config
 	run kubectl config view --minify --raw
-	copy all the out put of that command (select with mouse, right click copy)
+	copy all the output of that command (select with mouse, right click copy)
 	
 	Go to Lens
 	Click big plus (+) to add a cluster
 	Click paste as text
-	Goto select contect dropdown and choose the cluster
+	Go to select contect dropdown and choose the cluster
 	Click outside the dropdown area
 	Click "Add Cluster(s)"
 	Wait for it to connect and now Lens is connected to that aks cluster.
