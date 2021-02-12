@@ -68,7 +68,7 @@ Azure
 ### Uninstall profisee and reinstall
 				
 	helm --namespace profisee repo add profisee https://profisee.github.io/kubernetes
-	helm --namespace profisee uninstall profiseeplatform2020r1
+	helm --namespace profisee uninstall profiseeplatform
 	#get settings.yaml from the secret its stored in
 	kubectl --namespace profisee get secret profisee-settings -o jsonpath="{.data.Settings\.yaml}" | base64 --decode > Settings.yaml
 	#note the name is now jsut called profiseeplatform without the release name in it like 2020r1
