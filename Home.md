@@ -177,7 +177,7 @@ Patch it
 	Goto the kubernetes cluster
 	Click on Configuration (preview) on left under Kubernetes resources
 	Click Secrets
-	Click on profisee-files
+	Click on profisee-license
 	Click on YAML on left
 	Replace the value under profisee.plic: >- with the new license string.  Be sure to keep the 4 spaces at the begining of the line
 	Click Review + Save
