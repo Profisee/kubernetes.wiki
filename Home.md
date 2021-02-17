@@ -275,7 +275,11 @@ Patch it
 
 ### Enable Keyvault key rotation
 
-If you enable keyvault integration when deploying the profisee platofrm with the ARM template
+If you enable keyvault integration when deploying the profisee platofrm with the ARM template and you want to enable key rotation, this is how:
+Uninstall CSI driver
+helm uninstall --namespace profisee csi-secrets-store-provider-azure
+reinstall the driver with the rotate flag
+helm install --namespace profisee csi-secrets-store-provider-azure csi-secrets-store-provider-azure/csi-secrets-store-provider-azure --set enableSecretRotation=true
 	
 ## Troubleshooting with Lens
 
