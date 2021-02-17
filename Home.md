@@ -273,7 +273,7 @@ Patch it
         #if the certificxate got issued properly but its still in a false state, delete the certificate and a new one will be issued
         kubectl --namespace profisee delete certificate profisee-tls-ingress
 
-###Enable Keyvault key rotation
+### Enable Keyvault key rotation
 
 If you enable keyvault integration when deploying the profisee platofrm with the ARM template
 	
