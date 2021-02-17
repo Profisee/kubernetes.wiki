@@ -21,6 +21,7 @@ Azure
   - [If your SQL password has changed, then you need to update it in kubernetes](#if-your-sql-password-has-changed-then-you-need-to-update-it-in-kubernetes)
   - [View container config manager logs "live" in kubernetes](#view-container-config-manager-logs-live-in-kubernetes)
   - [Certificate issues with Let's Encrypt](#certificate-issues-with-lets-encrypt)
+  - [Enable Keyvault key rotation](#Enable-Keyvault-key-rotation)
 - [Troubleshooting with Lens](#troubleshooting-with-lens)
   - [Install Lens (Kubernetes IDE)](#install-lens-kubernetes-ide)
   - [Enable metrics](#enable-metrics)
@@ -271,6 +272,10 @@ Patch it
 
         #if the certificxate got issued properly but its still in a false state, delete the certificate and a new one will be issued
         kubectl --namespace profisee delete certificate profisee-tls-ingress
+
+###Enable Keyvault key rotation
+
+If you enable keyvault integration when deploying the profisee platofrm with the ARM template
 	
 ## Troubleshooting with Lens
 
