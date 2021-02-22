@@ -139,8 +139,9 @@ Azure
 	helm --namespace profisee uninstall profiseeplatform2020r1
 	#get settings.yaml from the secret its stored in
 	kubectl --namespace profisee get secret profisee-settings -o jsonpath="{.data.Settings\.yaml}" | base64 --decode > Settings.yaml
-	#note the name is now jsut called profiseeplatform without the release name in it like 2020r1 and image.tag will vary based on the minor release.  now its preview but it will be 0 which will be GA
-	helm --namespace profisee  install profiseeplatform profisee/profisee-platform --values Settings.yaml --set image.repository=profiseeplatform --set image.tag=2020r2.0
+	#note the name is now just called profiseeplatform without the release name in it like 2021r1 and image.tag will vary based on the minor release, starting with 0
+        #note that by default it installs in the profisee namespace which must exist before.  to create the namespace, run kubectl create namepace profisee
+	helm --namespace profisee  install profiseeplatform profisee/profisee-platform --values Settings.yaml --set image.repository=profiseeplatform --set image.tag=2021r1.0
 	
 ### Upgrade from one version to another
 
