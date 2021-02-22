@@ -127,6 +127,7 @@ Azure
 			Old - 'profisee.azurecr.io/profisee2020r1:1'
 			New - 'profisee.azurecr.io/profiseeplatform:2020r1.1'
 			New - 'profisee.azurecr.io/profiseeplatform:2020r2.0'
+			New - 'profisee.azurecr.io/profiseeplatform:2021r1.0'
 	Click Review + Save
 	Check confirm
 	Save
