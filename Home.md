@@ -204,7 +204,7 @@ Patch it
     #uninstall nginx
 	helm --namespace profisee uninstall nginx
 	#install nginx
-	helm --namespace profisee repo add stable https://kubernetes-charts.storage.googleapis.com/;
+	helm --namespace profisee repo add stable https://charts.helm.sh/stable;
 	#get profisee nginx settings
 	curl -fsSL -o nginxSettings.yaml https://raw.githubusercontent.com/profisee/kubernetes/master/Azure-ARM/nginxSettings.yaml;
     #NO Let's Encrypt
