@@ -289,11 +289,11 @@ reinstall the driver with the rotate flag
 helm install --namespace profisee csi-secrets-store-provider-azure csi-secrets-store-provider-azure/csi-secrets-store-provider-azure --set enableSecretRotation=true
 
 ### Post and Pre Init Scripts
-The latest version of the deployment support post and pre init scripts in the settings.yaml.  The setting names are preInitScriptData and postInitScriptData.  The scripts must be base64 encodes PowerShell script. 
+The latest version of the deployment support post and pre init scripts in the settings.yaml.  The setting names are preInitScriptData and postInitScriptData.  The scripts must be base64 encoded PowerShell script. 
 
-The Pre init script fires before the container startup logic runs.  if you need something changed before the container startup logic runs, then put script in here.  eg change log levels or change oidc information.
+The Pre init script fires before the container startup logic runs.  if you need something changed before the container startup logic runs, then put script in here.  eg change log levels.
 
-The post init script fires after the container staup logic has run.  At this point the pod is fully configured and is running.  if you need something changed after the container startup logic runs, then put script in here.
+The post init script fires after the container staup logic has run.  At this point the pod is fully configured and is running.  if you need something changed after the container startup logic runs, then put script in here. eg change oidc information.
 
 	
 ## Troubleshooting with Lens
