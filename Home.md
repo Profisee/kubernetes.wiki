@@ -22,6 +22,7 @@ Azure
   - [View container config manager logs "live" in kubernetes](#view-container-config-manager-logs-live-in-kubernetes)
   - [Certificate issues with Let's Encrypt](#certificate-issues-with-lets-encrypt)
   - [Enable Keyvault key rotation](#Enable-Keyvault-key-rotation)
+  - [Post and Pre Init Scripts](#Post-and-Pre-Init-Scripts)
 - [Troubleshooting with Lens](#troubleshooting-with-lens)
   - [Install Lens (Kubernetes IDE)](#install-lens-kubernetes-ide)
   - [Enable metrics](#enable-metrics)
@@ -286,6 +287,10 @@ helm uninstall --namespace profisee csi-secrets-store-provider-azure
 reinstall the driver with the rotate flag
 
 helm install --namespace profisee csi-secrets-store-provider-azure csi-secrets-store-provider-azure/csi-secrets-store-provider-azure --set enableSecretRotation=true
+
+###Post and Pre Init Scripts
+The latest version of the deployment support post and pre init scripts in the settings.yaml.  The setting names are preInitScriptData and postInitScriptData.  The scripts must be base64 encodes PowerShell script.  
+
 	
 ## Troubleshooting with Lens
 
