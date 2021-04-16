@@ -288,7 +288,7 @@ reinstall the driver with the rotate flag
 
 helm install --namespace profisee csi-secrets-store-provider-azure csi-secrets-store-provider-azure/csi-secrets-store-provider-azure --set enableSecretRotation=true
 
-###Post and Pre Init Scripts
+### Post and Pre Init Scripts
 The latest version of the deployment support post and pre init scripts in the settings.yaml.  The setting names are preInitScriptData and postInitScriptData.  The scripts must be base64 encodes PowerShell script.  
 
 	
