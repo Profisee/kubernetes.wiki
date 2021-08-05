@@ -205,14 +205,14 @@ Patch it
     #uninstall nginx
 	helm --namespace profisee uninstall nginx
 	#install nginx
-        helm repo add stable https://charts.helm.sh/stable;
+        helm repo add ingress-nginx https://kubernetes.github.io/ingress-nginx
 	#get profisee nginx settings
 	curl -fsSL -o nginxSettings.yaml https://raw.githubusercontent.com/profisee/kubernetes/master/Azure-ARM/nginxSettings.yaml;
         #NO Let's Encrypt
-        helm install --namespace profisee nginx stable/nginx-ingress --values nginxSettings.yaml
+        helm install --namespace profisee nginx ingress-nginx/ingress-nginx --values nginxSettings.yaml
         #With Lets Encrypt
         $DNSHOSTNAME="myUniqueHostnameInTheRegion"
-	helm install --namespace profisee nginx stable/nginx-ingress --values nginxSettings.yaml --set controller.service.annotations."service\.beta\.kubernetes\.io/azure-dns-label-name"=$DNSHOSTNAME
+	helm install --namespace profisee nginx ingress-nginx/ingress-nginx --values nginxSettings.yaml --set controller.service.annotations."service\.beta\.kubernetes\.io/azure-dns-label-name"=$DNSHOSTNAME
 
 ## Add cluster ip address to sql
 				
