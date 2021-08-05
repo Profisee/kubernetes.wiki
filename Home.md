@@ -51,7 +51,11 @@ Azure
     
         kubectl --namespace profisee exec -it profisee-0 powershell
 
-5.  System logs can be accessed with the following command:
+5.  Kubernetes log for the container can be accessed with the following command:
+    
+        kubectl logs profisee-0 -n profisee --timestamps --follow
+
+6.  System logs can be accessed with the following command:
 
 		#Configuration log
 		Get-Content C:\Profisee\Configuration\LogFiles\SystemLog.log
@@ -62,7 +66,7 @@ Azure
 		#Gateway log
 		Get-Content C:\Profisee\Web\LogFiles\SystemLog.log
 
-6.  Goto Profisee Platform web portal
+7.  Goto Profisee Platform web portal
 	- http(s)://app.company.com/profisee
 	
 ## Troubleshooting:
