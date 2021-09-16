@@ -280,7 +280,7 @@ Patch it
         #if the certificxate got issued properly but its still in a false state, delete the certificate and a new one will be issued
         kubectl --namespace profisee delete certificate profisee-tls-ingress
 
-        If the certificate has expired, use the above command to delete the certificate and a new one will be issued
+        If the certificate has expired, use the above command to delete the certificate and a new one will be issued.
 
 
 ### Enable Keyvault key rotation
