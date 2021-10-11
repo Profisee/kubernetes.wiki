@@ -216,7 +216,7 @@ Patch it
         helm install --namespace profisee nginx ingress-nginx/ingress-nginx --values nginxSettings.yaml
         #With Lets Encrypt
         $DNSHOSTNAME="myUniqueHostnameInTheRegion"
-	helm install --namespace profisee nginx ingress-nginx/ingress-nginx --values nginxSettings.yaml --set controller.service.annotations."service\.beta\.kubernetes\.io/azure-dns-label-name"=$DNSHOSTNAME
+	helm install --namespace profisee nginx ingress-nginx/ingress-nginx --values nginxSettings.yaml --set controller.service.annotations."service\.kubernetes\.io/azure-dns-label-name"=$DNSHOSTNAME
 
 ## Add cluster ip address to sql
 				
