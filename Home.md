@@ -305,18 +305,18 @@ The post init script fires after the container staup logic has run.  At this poi
 
 ### Managed Identity
 Managed Identity for our PaaS deployment.            
-•	Contributor to the resource group
-o	This can be directly assigned to the resource group, or at the subscription level
-•	If updating DNS?
-o	Contributor access to the resource group where the DNS zone is.
-•	If updating Azure Active Directory to create Application registration
-o	Application Administrator – Note this is a change from before
-	We used to only have Application Developer role but it does not have the ability to assign the needed permissions to the Application registration, that is why we used to have to manually add them before in some cases
-•	If using KeyVault – Microsoft documentation is here
-o	Managed Identity Contributor at subscription level
-	This is required because it needs to create a Managed Identity in the AKS infrastructure resource group which has not been created yet as it gets created during the deployment
-o	User Access Administrator as subscription level
-	This is required because it needs to assign roles to the managed identity that AKS runs under, but that MI has not been created yet as it gets created during the aks portion of the deployment
+* Contributor to the resource group
+* * This can be directly assigned to the resource group, or at the subscription level
+* If updating DNS?
+* * Contributor access to the resource group where the DNS zone is.
+* If updating Azure Active Directory to create Application registration
+* * Application Administrator – Note this is a change from before
+We used to only have Application Developer role but it does not have the ability to assign the needed permissions to the Application registration, that is why we used to have to manually add them before in some cases
+If using KeyVault – Microsoft documentation is here
+Managed Identity Contributor at subscription level
+This is required because it needs to create a Managed Identity in the AKS infrastructure resource group which has not been created yet as it gets created during the deployment
+User Access Administrator as subscription level
+This is required because it needs to assign roles to the managed identity that AKS runs under, but that MI has not been created yet as it gets created during the aks portion of the deployment
 
 	
 ## Troubleshooting with Lens
