@@ -23,6 +23,7 @@ Azure
   - [Certificate issues with Let's Encrypt](#certificate-issues-with-lets-encrypt)
   - [Enable Keyvault key rotation](#Enable-Keyvault-key-rotation)
   - [Post and Pre Init Scripts](#Post-and-Pre-Init-Scripts)
+  - [Managed Identity configuration](#Managed-Identity)
 - [Troubleshooting with Lens](#troubleshooting-with-lens)
   - [Install Lens (Kubernetes IDE)](#install-lens-kubernetes-ide)
   - [Enable metrics](#enable-metrics)
@@ -301,6 +302,21 @@ The latest version of the deployment support post and pre init scripts in the se
 The Pre init script fires before the container startup logic runs.  if you need something changed before the container startup logic runs, then put script in here.  eg change log levels.
 
 The post init script fires after the container staup logic has run.  At this point the pod is fully configured and is running.  if you need something changed after the container startup logic runs, then put script in here. eg change oidc information.
+
+###Managed Identity
+Managed Identity for our PaaS deployment.            
+•	Contributor to the resource group
+o	This can be directly assigned to the resource group, or at the subscription level
+•	If updating DNS?
+o	Contributor access to the resource group where the DNS zone is.
+•	If updating Azure Active Directory to create Application registration
+o	Application Administrator – Note this is a change from before
+	We used to only have Application Developer role but it does not have the ability to assign the needed permissions to the Application registration, that is why we used to have to manually add them before in some cases
+•	If using KeyVault – Microsoft documentation is here
+o	Managed Identity Contributor at subscription level
+	This is required because it needs to create a Managed Identity in the AKS infrastructure resource group which has not been created yet as it gets created during the deployment
+o	User Access Administrator as subscription level
+	This is required because it needs to assign roles to the managed identity that AKS runs under, but that MI has not been created yet as it gets created during the aks portion of the deployment
 
 	
 ## Troubleshooting with Lens
