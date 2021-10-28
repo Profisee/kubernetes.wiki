@@ -23,7 +23,7 @@ Azure
   - [Certificate issues with Let's Encrypt](#certificate-issues-with-lets-encrypt)
   - [Enable Keyvault key rotation](#Enable-Keyvault-key-rotation)
   - [Post and Pre Init Scripts](#Post-and-Pre-Init-Scripts)
-  - [Managed Identity configuration](#Managed-Identity)
+  - [Managed Identity configuration](#managed-identity)
 - [Troubleshooting with Lens](#troubleshooting-with-lens)
   - [Install Lens (Kubernetes IDE)](#install-lens-kubernetes-ide)
   - [Enable metrics](#enable-metrics)
@@ -303,7 +303,7 @@ The Pre init script fires before the container startup logic runs.  if you need 
 
 The post init script fires after the container staup logic has run.  At this point the pod is fully configured and is running.  if you need something changed after the container startup logic runs, then put script in here. eg change oidc information.
 
-###Managed Identity
+### Managed Identity
 Managed Identity for our PaaS deployment.            
 •	Contributor to the resource group
 o	This can be directly assigned to the resource group, or at the subscription level
