@@ -24,6 +24,7 @@ Azure
   - [Enable Keyvault key rotation](#Enable-Keyvault-key-rotation)
   - [Post and Pre Init Scripts](#Post-and-Pre-Init-Scripts)
   - [Managed Identity configuration](#managed-identity)
+  - [Add Editor to container](#add-editor-to-container)
 - [Troubleshooting with Lens](#troubleshooting-with-lens)
   - [Install Lens (Kubernetes IDE)](#install-lens-kubernetes-ide)
   - [Enable metrics](#enable-metrics)
@@ -318,6 +319,11 @@ Managed Identity for our PaaS deployment.
 * * User Access Administrator as subscription level
 * * * This is required because it needs to assign roles to the managed identity that AKS runs under, but that MI has not been created yet as it gets created during the aks portion of the deployment
 
+### Add editor to container
+Install Chocolatey
+Invoke-WebRequest https://chocolatey.org/install.ps1 -UseBasicParsing | Invoke-Expression
+Install VIM
+choco install vim
 	
 ## Troubleshooting with Lens
 
