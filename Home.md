@@ -321,9 +321,12 @@ Managed Identity for our PaaS deployment.
 
 ### Add editor to container
 Install Chocolatey
-Invoke-WebRequest https://chocolatey.org/install.ps1 -UseBasicParsing | Invoke-Expression
+
+        Invoke-WebRequest https://chocolatey.org/install.ps1 -UseBasicParsing | Invoke-Expression
+
 Install VIM
-choco install vim
+
+        choco install vim
 	
 ## Troubleshooting with Lens
 
