@@ -127,14 +127,14 @@ Azure
 	Click on profisee
 	Click on YAML on left
 	Replace the value for image: to use the new release
-		Not the image names have changed going forward.  They are always profiseeplatform:releasename.version.
+		Note the image names have changed going forward.  They are always profiseeplatform:releasename.version.
 		Example
 			Old - 'profisee.azurecr.io/profisee2020r1:0'
 			New - 'profisee.azurecr.io/profiseeplatform:2020r1.0'
 			Old - 'profisee.azurecr.io/profisee2020r1:1'
 			New - 'profisee.azurecr.io/profiseeplatform:2020r1.1'
 			New - 'profisee.azurecr.io/profiseeplatform:2020r2.0'
-			New - 'profisee.azurecr.io/profiseeplatform:2021r1.0'
+			New - 'profisee.azurecr.io/profiseeplatform:2021r3.0'
 	Click Review + Save
 	Check confirm
 	Save
@@ -159,7 +159,7 @@ Create a file named UpdateProfisee.yaml (any name is fine as long as use that fi
 	    spec:
 	      containers:
 	      - name: profisee
-		image: profisee.azurecr.io/profisee2020r2:preview
+		image: profisee.azurecr.io/profisee2021r3:preview
 
 Upload to cloud shell drive
 	
