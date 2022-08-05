@@ -327,6 +327,8 @@ Install Chocolatey
 Install VIM
 
         choco install vim
+        example usage: vim c:\profisee\web\web.config
+        example commands when in vim: press i to get into insert mode to edit the file.  press :wq to save and close the file
 	
 ## Troubleshooting with Lens
 
